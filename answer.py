@@ -13,11 +13,13 @@ load_dotenv()
 # LLM_PROVIDER picks the service. Gemini is reached through its OpenAI-compatible endpoint.
 PROVIDER = os.getenv("LLM_PROVIDER", "groq").lower()
 if PROVIDER == "gemini":
-    MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-    FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.1-flash-lite")
+    MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.8-flash")
+    PLANNER_MODEL = MODEL  # rewrites queries
 else:
     MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
+    PLANNER_MODEL = FALLBACK_MODEL  # the small model rewrites queries
 # Errors worth retrying on another model: rate limits and provider server errors.
 UNAVAILABLE = (groq.RateLimitError, groq.InternalServerError,
                openai.RateLimitError, openai.InternalServerError)
@@ -28,7 +30,9 @@ NOT_FOUND = "I couldn't find that in the FinBase knowledge base."
 PLANNER = """Write search queries for a finance company's policy documents.
 Give 1 to 3 short queries, one per line and nothing else. Use one query per topic asked.
 Use formal policy wording, such as the likely name of a fee, penalty or rule.
-Include the product (loan, card, UPI and so on), taking it from the conversation if needed."""
+Include the product (loan, card, UPI and so on), taking it from the conversation if needed.
+Use the conversation only when the new question refers back to it. If the new question is
+about something else, or is not about finance, output it unchanged."""
 
 SYSTEM = f"""You are FinBase's customer support assistant.
 Rules:
@@ -80,6 +84,15 @@ def make_client():
     return groq.Groq()  # reads GROQ_API_KEY
 
 
+def with_history(question, history):
+    """Show earlier questions for references only, without merging them into the new one."""
+    if not history:
+        return question
+    earlier = " | ".join(q for q, _ in list(history)[-2:])
+    return (f"{question}\n\nEarlier questions, to be used only if the question above "
+            f"refers back to them: {earlier}\nAnswer only the question above.")
+
+
 class Assistant:
     def __init__(self):
         self.client = make_client()
@@ -104,7 +117,7 @@ class Assistant:
         past = "\n".join(f"Customer: {q}\nAssistant: {a}" for q, a in history[-3:])
         try:
             reply = self.client.chat.completions.create(
-                model=FALLBACK_MODEL, temperature=0, reasoning_effort="low",
+                model=PLANNER_MODEL, temperature=0, reasoning_effort="low",
                 messages=[{"role": "system", "content": PLANNER},
                           {"role": "user", "content": f"{past}\nQuestion: {question}"}])
         except UNAVAILABLE:
@@ -125,10 +138,11 @@ class Assistant:
 
     def ask(self, question, history=()):
         planned = self.plan(question, list(history))
-        # A follow-up such as "and after 3 years?" is meaningless to search as typed.
-        queries = planned if history and planned else [question, *planned]
+        # A follow-up such as "and after 3 years?" means little on its own, so the
+        # rewritten queries lead. The question as typed is always searched too.
+        queries = [*planned, question] if history and planned else [question, *planned]
         chunks = self.retrieve(queries)
-        asked = f"{question} (meaning: {'; '.join(planned)})" if history else question
+        asked = with_history(question, history)
         context = "\n\n".join(f"[{n}] {flag_misprints(c['text'])}" for n, c in enumerate(chunks, 1))
         answer = self._chat(SYSTEM, f"Context:\n{context}\n\nQuestion: {asked}")
         answer = clean_citations(answer, len(chunks))

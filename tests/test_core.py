@@ -1,7 +1,7 @@
 """Unit tests for the parsing, merging and citation logic. No API key needed."""
 from types import SimpleNamespace
 
-from answer import Assistant, clean_citations, flag_misprints
+from answer import Assistant, clean_citations, flag_misprints, with_history
 from ingest import clean_faq, row_groups, split
 
 
@@ -37,3 +37,9 @@ def test_rewritten_queries_only_add_results():
         search=lambda query, k: [{"id": i} for i in results[query]])
     ids = [c["id"] for c in assistant.retrieve(["q", "p"])]
     assert ids[:8] == list(range(8)) and ids[8:] == [8, 9, 10, 11]
+
+
+def test_new_question_is_kept_separate_from_history():
+    assert with_history("Who won?", []) == "Who won?"
+    asked = with_history("Who won?", [("Loan charges?", "3%")])
+    assert asked.startswith("Who won?\n") and "Answer only the question above" in asked
