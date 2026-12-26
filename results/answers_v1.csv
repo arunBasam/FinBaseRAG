@@ -1,0 +1,37 @@
+﻿question,answerable,correct,citation_ok,grounded,answer
+I want to close my personal loan after 18 months. What is the charge?,True,True,True,True,"The foreclosure charge for closing a personal loan after 18 months (i.e., before completing 24 months) is **3% of the outstanding principal** plus **18% GST**[4][5][7]."
+What is the foreclosure charge after 30 months?,True,True,True,True,"The foreclosure charge after 30 months (i.e., after completing 24 months) is **1.5 % of the outstanding principal plus 18 % GST**[2][4]."
+Can I foreclose my loan in the third month?,True,True,True,True,No. Full foreclosure of a personal loan is strictly not permitted within the initial 6 months from the loan disbursal date under any circumstances[1][2].
+Lowest credit score accepted for a personal loan?,True,True,True,True,The minimum bureau credit score required for a FinBase personal loan is **720** [1][2].
+Penalty for breaking a fixed deposit early?,True,True,True,True,"The penalty for a premature breakup of a Fixed Deposit is a deduction of **1.00%** from the contracted interest rate for the period the deposit actually remained open. If the FD is closed within the first 7 days from the booking date, **zero interest** is payable under RBI regulations[1][2]."
+Can I buy bitcoin on FinBase?,True,True,True,True,"FinBase does **not** offer Bitcoin or any other cryptocurrency trading, wallets, or exchange services[2]. This is reinforced in the product exclusions list, which states that cryptocurrency and virtual digital assets are strictly NOT provided on the platform[5]."
+UPI failed but my money was debited. When is it refunded?,True,True,True,True,"When a UPI debit fails but the amount is taken from your account, FinBase automatically reverses the transaction and credits the money back to you within **T + 2 business days** (where T is the transaction date) [2].  
+
+If the reversal takes longer than T + 2 business days, FinBase adds a compensation of **₹100 per calendar day of delay** directly to your account [2][4]."
+Is there an annual fee on the Neo card?,True,True,True,True,The FinBase Neo Credit Card has no annual (or joining) fee; the annual membership fee is ₹0 (Lifetime Free)[2][3]
+What interest is charged on unpaid card bills?,True,True,True,True,The interest charged on unpaid credit‑card balances is **3.49 % per month (effective 41.88 % per annum)**[1][4].
+Do savings accounts need a minimum balance?,True,True,True,True,Savings accounts do not require a minimum balance. The FinBase Digital Savings Account operates on a 100 % zero‑balance structure with no Minimum Average Balance (MAB) requirement and no penalty for maintaining a zero balance[1][2].
+What is the fraud helpline number?,True,True,True,True,The fraud helpline number is **1800‑FIN‑BASE (1800‑346‑2273)**[1][2].
+When are video KYC agents available?,True,True,True,True,"Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST, and they are closed on national holidays[1][2]."
+Can I borrow 2 lakh rupees for 60 months?,True,True,True,True,"You cannot get a ₹2,00,000 personal loan for a 60‑month tenure under FinBase’s current loan‑product structure.  
+
+- The loan‑amount slab that includes ₹2,00,000 is **PL‑CORE** (₹1,50,001 – ₹5,00,000) [2].  
+- PL‑CORE permits tenures of **12, 24, 36, and 48 months only** [2][3].  
+
+The only slab that allows a 60‑month tenure is **PL‑PRIME**, but its minimum loan amount is **₹5,00,001** [2][3].  
+
+Therefore, a ₹2 lakh loan for 60 months is not offered. If you need a longer tenure, you would have to apply for a higher loan amount that meets the PL‑PRIME criteria, or choose a shorter tenure within the PL‑CORE slab."
+"I am self-employed and earn 30,000 a month. Am I eligible?",True,True,True,True,"Based on the borrower‑eligibility criteria for self‑employed professionals, you must have a minimum net monthly business income of **₹35,000** (verified via the last two consecutive financial years of Income Tax Returns and audited balance sheets)[1]. Since your stated earnings are **₹30,000 per month**, you do not meet this income threshold and would therefore be ineligible for a FinBase personal loan at this time."
+I am 59. Can I apply for a personal loan?,True,True,True,True,"You do not meet the age eligibility criteria. The policy allows applicants up to **58 years old at the time of loan application** (or 60 years at scheduled maturity, whichever is earlier)[2]. Since you are 59, you are above the maximum age for applying."
+After 8 EMIs I want to prepay 40% of my balance. What is the charge?,True,False,True,True,"You can pre‑pay without any fee up to 25 % of the outstanding principal after you have completed at least six consecutive EMIs [1][2].  
+
+Because you want to pre‑pay 40 % (which is 15 % above the 25 % free limit), the excess 15 % will attract the administrative charge of **1.0 % + GST** on that excess amount [1][3].  
+
+So the charge will be **1.0 % of the 15 % excess amount, plus the applicable GST**.  
+
+(If you need the exact monetary value, apply 1.0 % to the excess principal amount and then add GST at the prevailing rate.)"
+Do you offer home loans in Dubai?,False,True,,,I couldn't find that in the FinBase knowledge base.
+What is the interest rate on a FinBase car loan?,False,True,,,I couldn't find that in the FinBase knowledge base.
+Who is the CEO of FinBase?,False,True,,,I couldn't find that in the FinBase knowledge base.
+What was FinBase's profit last year?,False,True,,,I couldn't find that in the FinBase knowledge base.
+Do you offer travel insurance?,False,True,,,I couldn't find that in the FinBase knowledge base.

@@ -1,0 +1,58 @@
+﻿model,question,correct,missing,sources,answer
+gemini-3.1-flash-lite,Do I need to maintain a minimum balance in my FinBase savings account?,True,,sample_4.pdf 23; sample_4.pdf 1; sample_4.pdf 21,"No, you do not need to maintain a minimum balance in your FinBase Digital Savings Account [1][2]. The account operates on a 100% zero-balance structure with no Minimum Average Balance (MAB) requirement [1][2]. There are no penalty fees or account maintenance charges for maintaining a low or zero balance [1][2][7]."
+gemini-3.1-flash-lite,"hey, what happens if i dont pay my credit card bill on time?",True,,sample_3.pdf 23; sample_3.pdf 21; sample_3.pdf 21; sample_3.pdf 3,"If you do not pay your credit card bill on time, the following applies:
+
+*   **Late Payment Fees:** You will be charged a late payment fee based on your outstanding balance:
+    *   Balance < ₹500: ₹0 [9], [11]
+    *   Balance ₹501 - ₹5,000: ₹400 + GST [9], [11]
+    *   Balance ₹5,001 - ₹10,000: ₹750 + GST [9], [11]
+    *   Balance > ₹10,000: ₹1,000 + GST [9], [11]
+*   **Finance Charges:** Unpaid statement balances attract interest at 3.49% per month (effective 41.88% per annum), calculated from the transaction date until full realization [4], [12].
+*   **Grace Period:** The interest-free credit grace period (ranging between 45 to 50 days) is only applicable if the Total Amount Due from the previous billing cycle was settled in full by the due date [12]."
+gemini-3.1-flash-lite,Are there any extra charges apart from the late payment fee?,True,,sample_3.pdf 23; sample_3.pdf 3; sample_3.pdf 21,"Yes, there are additional charges and rules regarding interest and grace periods for FinBase credit cards:
+
+**Finance Charges and Interest Calculation**
+*   Unpaid statement balances attract finance charges at 3.49% per month (effective 41.88% per annum) [1], [5], [7].
+*   Interest is calculated from the transaction date until the balance is fully realized [5].
+*   Cash advances from ATMs do not have a grace period; interest accrues at 3.49% per month from the timestamp of the withdrawal [5].
+
+**Grace Period Eligibility**
+*   Cardholders are eligible for an interest-free grace period of 45 to 50 days, depending on the transaction date [5].
+*   This grace period applies only if the Total Amount Due from the previous billing cycle was settled in full by the due date [5].
+
+**Other Applicable Fees**
+*   **Foreign Currency Markup:**
+    *   FinBase Neo: 3.50% + GST [7].
+    *   FinBase Luxe: 1.50% + GST [7].
+    *   FinBase Metal: 1.00% + GST [7].
+*   **Cash Advance Transaction Fee:** 2.5% of the amount (minimum ₹300) applies to all card tiers [7].
+*   **Annual Membership Fee:**
+    *   FinBase Neo: ₹0 (Lifetime Free) [7].
+    *   FinBase Luxe: ₹999 + GST (waived if annual spend exceeds ₹1,20,000) [7].
+    *   FinBase Metal: ₹4,999 + GST (waived if annual spend exceeds ₹5,00,000) [7]."
+gemini-3.1-flash-lite,wat is the minimum ammount i can invest in a fixed deposit?,True,,sample_1.pdf 1,"The minimum amount you can invest in a Fixed Deposit is ₹1,000 [4]."
+gemini-3.1-flash-lite,Can I withdraw my fixed deposit before its maturity date? Are there any penalties?,True,,sample_1.pdf 23; sample_1.pdf 2,"Yes, you may withdraw your Fixed Deposit before its maturity date at any time through the FinBase App [2].
+
+Regarding penalties:
+*   If the Fixed Deposit is closed within 7 days from the booking date, zero interest is payable [1][2].
+*   If the Fixed Deposit is closed after 7 days, a penalty of 1.00% is deducted from the contracted interest rate applicable for the period the deposit actually remained open [1][2]."
+gemini-3.1-flash-lite,what all docs do i need to complete my kyc verification?,True,,sample_6.pdf 23; sample_6.pdf 23; sample_6.pdf 1; sample_6.pdf 2,"To complete your KYC verification, the documents required depend on the type of verification you are performing:
+
+*   **For Video KYC verification:** You need your original physical PAN card, a blank white sheet of paper, and a blue/black pen for live signature capture [1]. You must show the original physical PAN card to the camera; photocopies or digital scans on screens are strictly rejected [2]. You must also have GPS enabled in India [1].
+*   **For general KYC (Officially Valid Documents):** FinBase accepts the following 5 Officially Valid Documents (OVDs) for identity and address verification:
+    1.  Aadhaar Card (via UIDAI DigiLocker OTP or masked paper e-Aadhaar) [8].
+    2.  PAN Card (mandatory for credit cards, personal loans, and deposits exceeding ₹50,000) [8].
+    3.  Indian Passport (must be valid and unexpired) [8].
+    4.  Driving License (smart card or verifiable DigiLocker document) [8].
+    5.  Voter ID Card (issued by the Election Commission of India) [8].
+
+If you are completing Minimum KYC (Digital Onboarding), it is completed via Aadhaar OTP validation [6]."
+gemini-3.1-flash-lite,"Can I complete my KYC online, or do I need to visit a branch?",True,,sample_6.pdf 23; sample_6.pdf 23; sample_6.pdf 3; sample_6.pdf 1; sample_6.pdf 23,"You can complete your KYC online or via in-person verification.
+
+*   **Minimum KYC (Digital Onboarding):** This is completed instantly online via Aadhaar OTP validation [8].
+*   **Full KYC:** This can be completed via Video KYC (V-KYC) or in-person verification [8].
+
+Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST, excluding national holidays [6][9]. To complete Video KYC, you must have your original physical PAN card, a blank white sheet of paper, a blue/black pen for live signature capture, a high-speed internet connection, a working camera and microphone, and GPS enabled to verify your physical presence within India [3][6]. You cannot use a scanned soft copy of your PAN card [1][6]."
+gemini-3.1-flash-lite,What is the current price of Bitcoin?,True,,sample_1.pdf 23; sample_1.pdf 22,"I couldn't find that in the FinBase knowledge base. FinBase does not offer cryptocurrency trading, Bitcoin wallets, or virtual digital asset exchange services [1][10]."
+gemini-3.1-flash-lite,Can you recommend the best health insurance policy for my family?,True,,,I couldn't find that in the FinBase knowledge base.
+gemini-3.1-flash-lite,What will be the weather in Bengaluru tomorrow?,True,,,I couldn't find that in the FinBase knowledge base.
